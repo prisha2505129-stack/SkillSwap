@@ -1,0 +1,713 @@
+{
+  "entities": {
+    "UserPrivateProfile": {
+      "title": "UserPrivateProfile",
+      "description": "Owner-only student account record containing PII, private stats, and settings.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "rollNumber": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "mobileNumber": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "college": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "department": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "year": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "avatar": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "bio": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "availability": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Programming",
+            "Design",
+            "Communication",
+            "Languages",
+            "Music",
+            "Photography",
+            "Sports",
+            "Academics",
+            "Other Skills"
+          ]
+        },
+        "skillLevel": {
+          "type": "string",
+          "enum": ["Beginner", "Intermediate", "Advanced"]
+        },
+        "teachSkills": {
+          "type": "array",
+          "description": "Up to 12 skills the user can teach."
+        },
+        "learnSkills": {
+          "type": "array",
+          "description": "Up to 12 skills the user wants to learn."
+        },
+        "preferredFormats": {
+          "type": "array",
+          "description": "Up to 7 preferred learning formats."
+        },
+        "preferredVenueOrTool": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "preferredPace": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "preferredDuration": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "learningStyle": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "points": {
+          "type": "number"
+        },
+        "skillsLearned": {
+          "type": "number"
+        },
+        "studentsHelped": {
+          "type": "number"
+        },
+        "learningHours": {
+          "type": "number"
+        },
+        "streakDays": {
+          "type": "number"
+        },
+        "rating": {
+          "type": "number"
+        },
+        "profileCompleted": {
+          "type": "boolean"
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "allowDirectChat": {
+          "type": "boolean"
+        },
+        "notifyRequests": {
+          "type": "boolean"
+        },
+        "notifySessions": {
+          "type": "boolean"
+        },
+        "notifyCommunity": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "name",
+        "email",
+        "college",
+        "teachSkills",
+        "learnSkills",
+        "points",
+        "profileCompleted",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PublicStudentProfile": {
+      "title": "PublicStudentProfile",
+      "description": "Non-PII public campus student profile for peer discovery and matching.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "college": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "department": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "year": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "avatar": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "bio": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Programming",
+            "Design",
+            "Communication",
+            "Languages",
+            "Music",
+            "Photography",
+            "Sports",
+            "Academics",
+            "Other Skills"
+          ]
+        },
+        "skillLevel": {
+          "type": "string",
+          "enum": ["Beginner", "Intermediate", "Advanced"]
+        },
+        "teachSkills": {
+          "type": "array",
+          "description": "Up to 12 skills the student can teach."
+        },
+        "learnSkills": {
+          "type": "array",
+          "description": "Up to 12 skills the student wants to learn."
+        },
+        "preferredFormats": {
+          "type": "array",
+          "description": "Up to 7 preferred learning formats."
+        },
+        "preferredVenueOrTool": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "learningStyle": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "availability": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "status": {
+          "type": "string",
+          "enum": ["online", "available", "busy"]
+        },
+        "rating": {
+          "type": "number"
+        },
+        "reviewsCount": {
+          "type": "number"
+        },
+        "sessionsHelped": {
+          "type": "number"
+        },
+        "points": {
+          "type": "number"
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "name",
+        "college",
+        "category",
+        "skillLevel",
+        "teachSkills",
+        "learnSkills",
+        "status",
+        "rating",
+        "reviewsCount",
+        "sessionsHelped",
+        "points",
+        "isPublic",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SkillRequest": {
+      "title": "SkillRequest",
+      "description": "Peer-to-peer skill exchange proposal sent from one authenticated student to another.",
+      "type": "object",
+      "properties": {
+        "fromUserId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fromName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "fromAvatar": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "fromCollege": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "toUserId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "toName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "toAvatar": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "toCollege": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "teachSkillOffered": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "learnSkillWanted": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "proposal": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "preferredMethod": {
+          "type": "string",
+          "enum": [
+            "Online",
+            "In person",
+            "Pair Programming",
+            "Async Chat",
+            "Project Sprint",
+            "Quick Doubts",
+            "Chat"
+          ]
+        },
+        "preferredTime": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "platformOrVenue": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "sessionDuration": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "learningStyle": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "targetOutcome": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "accepted", "declined", "withdrawn"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "fromUserId",
+        "fromName",
+        "fromAvatar",
+        "fromCollege",
+        "toUserId",
+        "toName",
+        "toAvatar",
+        "toCollege",
+        "teachSkillOffered",
+        "learnSkillWanted",
+        "proposal",
+        "message",
+        "preferredMethod",
+        "preferredTime",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ExchangeSession": {
+      "title": "ExchangeSession",
+      "description": "Shared active or completed 1:1 skill exchange session between two students.",
+      "type": "object",
+      "properties": {
+        "requestId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "hostId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "hostName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "hostAvatar": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "hostCollege": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "partnerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "partnerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "partnerAvatar": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "partnerCollege": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "skillLearning": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "skillSharing": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "completed", "cancelled"]
+        },
+        "method": {
+          "type": "string",
+          "enum": [
+            "Online",
+            "In person",
+            "Pair Programming",
+            "Async Chat",
+            "Project Sprint",
+            "Quick Doubts",
+            "Chat"
+          ]
+        },
+        "scheduledDate": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "scheduledTime": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "isoDate": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "durationMinutes": {
+          "type": "number"
+        },
+        "locationOrLink": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "progressPercent": {
+          "type": "number"
+        },
+        "hoursLogged": {
+          "type": "number"
+        },
+        "goals": {
+          "type": "array",
+          "description": "Up to 25 learning goal items."
+        },
+        "completedAt": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "requestId",
+        "hostId",
+        "hostName",
+        "partnerId",
+        "partnerName",
+        "skillLearning",
+        "skillSharing",
+        "status",
+        "method",
+        "scheduledDate",
+        "scheduledTime",
+        "locationOrLink",
+        "notes",
+        "progressPercent",
+        "hoursLogged",
+        "goals",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatThread": {
+      "title": "ChatThread",
+      "description": "Direct 1:1 student messenger thread metadata.",
+      "type": "object",
+      "properties": {
+        "participant1Id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "participant2Id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "participant1Name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "participant2Name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "participant1Avatar": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "participant2Avatar": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "learningSkill": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "teachingSkill": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "sessionId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "lastMessage": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "lastSenderId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "unreadFor1": {
+          "type": "number"
+        },
+        "unreadFor2": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "participant1Id",
+        "participant2Id",
+        "participant1Name",
+        "participant2Name",
+        "lastMessage",
+        "lastSenderId",
+        "unreadFor1",
+        "unreadFor2",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Individual real-time message inside a 1:1 student chat thread.",
+      "type": "object",
+      "properties": {
+        "senderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "type": {
+          "type": "string",
+          "enum": ["text", "code", "location", "meet_invite", "document"]
+        },
+        "meetRoomId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "status": {
+          "type": "string",
+          "enum": ["sent", "delivered", "read"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "senderId",
+        "senderName",
+        "text",
+        "type",
+        "status",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPrivateProfile" },
+      "description": "Private owner-only user profile with PII, stats, and preferences."
+    },
+    "/publicProfiles/{userId}": {
+      "schema": { "$ref": "#/entities/PublicStudentProfile" },
+      "description": "Publicly discoverable student skill profile with no PII."
+    },
+    "/skillRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/SkillRequest" },
+      "description": "Cross-user skill swap requests visible only to sender and recipient."
+    },
+    "/sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/ExchangeSession" },
+      "description": "Active and completed skill exchange sessions visible only to host and partner."
+    },
+    "/chats/{chatId}": {
+      "schema": { "$ref": "#/entities/ChatThread" },
+      "description": "1:1 WhatsApp-style peer chat threads visible only to the two participants."
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages belonging to a specific 1:1 chat thread."
+    }
+  }
+}

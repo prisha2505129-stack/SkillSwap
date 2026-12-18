@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4f46e5" />
+      <stop offset="100%" stop-color="#3730a3" />
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000" flood-opacity="0.25" />
+    </filter>
+  </defs>
+
+  <!-- Background rounded squircle -->
+  <rect width="512" height="512" rx="128" fill="url(#bgGrad)" />
+
+  <!-- Inner ambient circle -->
+  <circle cx="256" cy="256" r="190" fill="#ffffff" fill-opacity="0.08" />
+
+  <!-- Mortarboard Diamond / Cap -->
+  <g filter="url(#shadow)">
+    <!-- Main diamond board -->
+    <path d="M256 128 L432 216 L256 304 L80 216 Z" fill="#ffffff" />
+    
+    <!-- Skull cap beneath diamond -->
+    <path d="M148 252 C148 318, 364 318, 364 252 L364 290 C364 340, 148 340, 148 290 Z" fill="#e0e7ff" />
+    
+    <!-- Tassel and button -->
+    <circle cx="256" cy="216" r="12" fill="url(#goldGrad)" />
+    <path d="M256 216 C230 230, 140 260, 136 320" stroke="url(#goldGrad)" stroke-width="10" stroke-linecap="round" fill="none" />
+    <rect x="126" y="320" width="20" height="34" rx="6" fill="url(#goldGrad)" />
+
+    <!-- Skill Exchange Arrows overlay in white/gold -->
+    <g transform="translate(196, 350) scale(0.55)">
+      <circle cx="110" cy="110" r="110" fill="#4338ca" />
+      <path d="M60 90 L160 90 M130 60 L160 90 L130 120" stroke="#fbbf24" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M160 130 L60 130 M90 100 L60 130 L90 160" stroke="#ffffff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  </g>
+</svg>

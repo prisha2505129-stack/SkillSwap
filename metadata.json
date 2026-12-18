@@ -1,0 +1,11 @@
+{
+  "name": "SkillSwap - Student Skill Exchange",
+  "description": "A student peer-to-peer skill exchange platform to discover skill partners, exchange knowledge, and track learning progress.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
